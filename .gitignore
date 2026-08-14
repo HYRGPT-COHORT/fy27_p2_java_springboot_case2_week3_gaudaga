@@ -1,0 +1,46 @@
+# --- Maven Build Artifacts ---
+target/
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# --- Spring Tool Suite / Eclipse ---
+.metadata/
+.classpath
+.project
+.settings/
+*.launch
+bin/
+.factorypath
+
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# --- VS Code ---
+.vscode/
+
+# --- Log Files ---
+*.log
+logs/
+
+# --- OS / System Files ---
+.DS_Store
+Thumbs.db
+
+# util
+UtilityConstants.java
+
+# Local learning doc (requested to keep out of git)
+JWT_AUTH_DEEP_DIVE.md
+
+# Ignore all markdown files except root README
+*.md
+!README.md

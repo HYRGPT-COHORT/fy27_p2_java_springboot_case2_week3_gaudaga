@@ -1,0 +1,43 @@
+eureka:
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 30
+  client:
+    enabled: true
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 30
+    
+# We will write some routes .. which one we want to exceute .. we write predicate 
+
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE  
+            allowedHeaders: "*"
+            allowCredentials: true
+      server:
+        webmvc:
+          routes:
+            - id: user-service
+              uri: lb://user-service
+              predicates:
+                - Path=/api/users/**
+            - id: project-service
+              uri: lb://project-service
+              predicates:
+                - Path=/api/projects/**
+            - id: issue-service
+              uri: lb://issue-service
+              predicates:
+                - Path=/api/issues/**

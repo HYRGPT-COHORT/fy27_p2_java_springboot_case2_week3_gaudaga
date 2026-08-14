@@ -1,0 +1,13 @@
+package com.gaudaga.its.issueservice;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class IssueServiceApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
